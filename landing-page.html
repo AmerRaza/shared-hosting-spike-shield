@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Hosting Spike Shield — Protect WordPress from Traffic Spikes</title>
+  <meta name="description" content="Stop WordPress overload on shared hosting during traffic spikes. Limit concurrent visitors, show a 503 busy page, and monitor traffic live.">
+  <style>
+    :root{--bg:#0b1220;--bg2:#111a2e;--card:#121b2f;--text:#e8eefc;--muted:#a9b7d0;--line:#22304d;--brand:#4f8cff;--brand2:#7dd3fc;--ok:#34d399;--warn:#fbbf24;--danger:#fb7185;}
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b1220 0%,#0f172a 100%);color:var(--text);line-height:1.6}
+    a{color:inherit} .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(11,18,32,.8);backdrop-filter:blur(10px);z-index:10}
+    .brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand span{color:var(--brand2)}
+    .nav-links{display:flex;gap:18px;align-items:center;color:var(--muted);font-size:14px}
+    .btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid transparent;transition:.2s}
+    .btn:hover{transform:translateY(-1px)} .btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:#3f7ae6}
+    .btn-secondary{background:transparent;border-color:#38507a;color:var(--text)} .btn-secondary:hover{border-color:#5b7ab3}
+    .hero{padding:72px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    .eyebrow{display:inline-block;color:var(--brand2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+    h1{font-size:52px;line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+    .lead{font-size:20px;color:var(--muted);max-width:700px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+    .trust{display:flex;gap:18px;flex-wrap:wrap;color:#c7d5ea;font-size:14px}
+    .trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+    .panel{background:linear-gradient(180deg,#15213a,#10192d);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .panel h3{margin:0 0 14px;font-size:16px;color:#dbe7ff}
+    .metric{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+    .metric:last-child{border-bottom:0}.metric .label{color:var(--muted)} .metric .val{font-weight:700}
+    .val.ok{color:var(--ok)} .val.warn{color:var(--warn)} .val.danger{color:var(--danger)}
+    .status{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.25);color:#ffd7dd;font-size:14px}
+    section{padding:56px 0} .section-title{font-size:34px;margin:0 0 12px;letter-spacing:-.01em}
+    .section-lead{color:var(--muted);max-width:760px;margin:0 0 28px;font-size:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+    .card h3{margin:0 0 10px;font-size:20px}.card p{margin:0;color:var(--muted)}
+    .icon{width:42px;height:42px;border-radius:10px;background:rgba(79,140,255,.15);color:var(--brand2);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+    .steps .card .num{color:var(--brand2);font-weight:800;font-size:13px;margin-bottom:8px;display:block}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .price-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative}
+    .price-card.featured{border-color:#4f8cff;box-shadow:0 0 0 1px #4f8cff,0 20px 50px rgba(79,140,255,.15)}
+    .badge{position:absolute;top:-12px;left:24px;background:var(--brand);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+    .plan{font-size:22px;font-weight:800;margin:0 0 6px}.price{font-size:40px;font-weight:800;margin:0}.price span{font-size:16px;color:var(--muted);font-weight:600}
+    .plan-desc{color:var(--muted);margin:10px 0 18px;min-height:44px}
+    ul.clean{list-style:none;padding:0;margin:0 0 22px} ul.clean li{padding:8px 0 8px 28px;position:relative;color:#d6e2f7}
+    ul.clean li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--ok);font-weight:800}
+    .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+    .faq summary{cursor:pointer;font-weight:700} .faq p{color:var(--muted);margin:10px 0 0}
+    .cta{background:linear-gradient(135deg,#1a2a4a,#13203a);border:1px solid #2d4370;border-radius:22px;padding:40px;text-align:center}
+    .cta h2{margin:0 0 10px;font-size:36px}.cta p{color:var(--muted);margin:0 auto 22px;max-width:700px;font-size:18px}
+    footer{padding:36px 0 56px;color:#8ea0bf;font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
+    .muted{color:var(--muted)}
+    @media (max-width: 960px){.hero,.grid-3,.grid-2,.pricing{grid-template-columns:1fr} h1{font-size:40px} .nav-links a.hide-m{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Shared Hosting <span>Spike Shield</span></div>
+      <div class="nav-links">
+        <a class="hide-m" href="#features">Features</a>
+        <a class="hide-m" href="#how">How it works</a>
+        <a class="hide-m" href="#pricing">Pricing</a>
+        <a class="btn btn-secondary" href="#download">Download Free</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">WordPress overload protection for shared hosting</div>
+        <h1>Stop traffic spikes from crashing your WordPress site.</h1>
+        <p class="lead">Shared Hosting Spike Shield limits concurrent visitors, shows a fast 503 busy page, and gives you a live traffic dashboard—so your site stays stable during promos, launches, and viral surges.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Get Pro Protection</a>
+          <a class="btn btn-secondary" href="#download">Download Free Version</a>
+        </div>
+        <div class="trust">
+          <span>Built for shared hosting</span>
+          <span>Protect Now emergency switch</span>
+          <span>Live dashboard + logs</span>
+          <span>Custom 503 busy page</span>
+        </div>
+      </div>
+      <div class="panel" aria-label="Dashboard preview">
+        <h3>Live Traffic Dashboard</h3>
+        <div class="metric"><span class="label">Active visitors</span><span class="val warn">18 / 20</span></div>
+        <div class="metric"><span class="label">Requests today</span><span class="val">3,482</span></div>
+        <div class="metric"><span class="label">Blocked hits</span><span class="val danger">126</span></div>
+        <div class="metric"><span class="label">CPU load (1 min)</span><span class="val ok">1.42 / 2.00</span></div>
+        <div class="metric"><span class="label">Protect Now</span><span class="val ok">Ready</span></div>
+        <div class="status"><strong>Spike detected.</strong> New visitors are routed to a friendly busy page to keep the site stable.</div>
+      </div>
+    </section>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2 class="section-title">Shared hosting breaks at the worst moment.</h2>
+      <p class="section-lead">A flash sale, campaign, or viral post brings a traffic surge. PHP workers max out, pages slow down, checkout fails—and everyone gets a bad experience. Spike Shield gives you a safety valve.</p>
+      <div class="grid-3">
+        <div class="card"><div class="icon">!</div><h3>Lost sales</h3><p>Slow or crashing pages during promos cost real revenue and trust.</p></div>
+        <div class="card"><div class="icon">~</div><h3>Overloaded servers</h3><p>Shared hosting has limited PHP workers and CPU. Spikes overwhelm them fast.</p></div>
+        <div class="card"><div class="icon">☍</div><h3>Ugly errors</h3><p>Instead of random 500/503 errors, show a calm, branded busy page with auto-retry.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="section-title">Everything you need to survive a spike.</h2>
+      <p class="section-lead">Simple controls for real-world WordPress sites on shared hosting.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Live traffic dashboard</h3><p>See active visitors, requests, blocked hits, CPU load, and peak traffic in real time.</p></div>
+        <div class="card"><h3>Concurrent visitor limits</h3><p>Set the max active visitors and session timeout. Choose logged-in-only or all visitors mode.</p></div>
+        <div class="card"><h3>Custom 503 busy page</h3><p>Show a professional busy page with your message, retry timer, and optional logo.</p></div>
+        <div class="card"><h3>Protect Now switch</h3><p>Force busy mode instantly during maintenance, launches, or sudden spikes.</p></div>
+        <div class="card"><h3>Smart bypass & skip rules</h3><p>Bypass admins/roles/IPs/user agents and skip login, cron, webhooks, or custom paths.</p></div>
+        <div class="card"><h3>Troubleshooting logs</h3><p>See why visitors were blocked, copy diagnostics, or email a report from settings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="steps">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-lead">Set it up in minutes. No server migration required.</p>
+      <div class="grid-3">
+        <div class="card"><span class="num">STEP 1</span><h3>Install & choose mode</h3><p>Install the plugin and choose to count logged-in users or all visitors (including guests).</p></div>
+        <div class="card"><span class="num">STEP 2</span><h3>Set safe limits</h3><p>Set max concurrent visitors and CPU threshold. Use the recommended value for your server.</p></div>
+        <div class="card"><span class="num">STEP 3</span><h3>Stay stable under load</h3><p>When traffic spikes, extra visitors see a friendly 503 busy page while your site stays responsive.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="section-title">Simple pricing</h2>
+      <p class="section-lead">Start free. Upgrade when your traffic (and revenue) needs stronger protection.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <p class="plan">Free</p>
+          <p class="price">$0</p>
+          <p class="plan-desc">For small sites that need basic spike protection.</p>
+          <ul class="clean">
+            <li>Visitor limits + CPU threshold</li>
+            <li>Custom 503 busy page</li>
+            <li>Live dashboard</li>
+            <li>Protect Now switch</li>
+            <li>Bypass/skip rules + logs</li>
+          </ul>
+          <a class="btn btn-secondary" href="#download">Download Free</a>
+        </div>
+        <div class="price-card featured">
+          <div class="badge">Recommended</div>
+          <p class="plan">Pro</p>
+          <p class="price">$79 <span>/year / 1 site</span></p>
+          <p class="plan-desc">For stores and campaigns that can’t afford downtime.</p>
+          <ul class="clean">
+            <li>Everything in Free</li>
+            <li>FIFO waiting room (position + ETA)</li>
+            <li>Scheduled protection for sales/launches</li>
+            <li>WooCommerce smart rules</li>
+            <li>Alerts (email/Slack/webhook)</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Get Pro</a>
+        </div>
+        <div class="price-card">
+          <p class="plan">Agency</p>
+          <p class="price">$199 <span>/year / 10 sites</span></p>
+          <p class="plan-desc">For agencies managing multiple client sites.</p>
+          <ul class="clean">
+            <li>Everything in Pro</li>
+            <li>Multi-site license</li>
+            <li>Client-ready reports</li>
+            <li>Priority onboarding</li>
+            <li>Agency support</li>
+          </ul>
+          <a class="btn btn-secondary" href="#contact">Talk to Sales</a>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:16px;">14-day money-back guarantee. Cancel anytime.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2 class="section-title">FAQ</h2>
+      <div class="grid-2">
+        <div>
+          <details open>
+            <summary>Will it block incognito/logged-out visitors?</summary>
+            <p>Yes, if you set Count Mode to “All visitors (including guests)”. In “Logged-in users only” mode, guests are not counted or blocked.</p>
+          </details>
+          <details>
+            <summary>Do I need to create a busy page?</summary>
+            <p>No. The plugin serves a built-in 503 busy page automatically. You can also create/attach a WordPress page if you want.</p>
+          </details>
+          <details>
+            <summary>Does it work with WooCommerce?</summary>
+            <p>Yes. It helps protect your site during spikes. Use skip/bypass rules for checkout, admin, and webhooks as needed.</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>Does it work with caching or CDN?</summary>
+            <p>Requests fully served by a CDN/full-page cache may not reach PHP and can’t be limited by PHP-level protection. It works best for requests that reach WordPress.</p>
+          </details>
+          <details>
+            <summary>Is this DDoS protection?</summary>
+            <p>No. It’s an overload/capacity protection tool for real traffic spikes, not a network-layer WAF.</p>
+          </details>
+          <details>
+            <summary>What about CPU load on Windows/shared hosts?</summary>
+            <p>CPU load is shown when the server supports it (typically Linux). If unavailable, the dashboard shows N/A and CPU-based blocking is skipped.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="cta" id="contact">
+        <h2>Protect your next traffic spike.</h2>
+        <p>Don’t wait for a slow checkout or a 503 error. Install Shared Hosting Spike Shield and keep your WordPress site stable when it matters most.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://wordpress.org/plugins/shared-hosting-spike-shield/" target="_blank" rel="noopener">Get it on WordPress.org</a>
+          <a class="btn btn-secondary" href="mailto:hello@example.com?subject=Shared%20Hosting%20Spike%20Shield%20Pro">Contact for Pro</a>
+        </div>
+        <p class="muted" style="margin-top:14px;font-size:14px;">Replace the contact email and WordPress.org link before publishing.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>© 2026 Shared Hosting Spike Shield. Built by Aba Saleh Team.</div>
+      <div class="muted">GPLv2+ • WordPress plugin • Shared hosting overload protection</div>
+    </div>
+  </footer>
+</body>
+</html>

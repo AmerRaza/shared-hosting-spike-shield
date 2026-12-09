@@ -1,0 +1,5 @@
+﻿_build/
+*.zip
+.DS_Store
+Thumbs.db
+*.log

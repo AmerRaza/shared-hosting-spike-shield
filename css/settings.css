@@ -1,0 +1,106 @@
+.wrg-wrap .wrg-settings-section,
+.wrg-settings-section {
+    background: #fff;
+    padding: 20px;
+    margin: 10px 0 20px;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.wrg-settings-section h2 {
+    color: #1d2327;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.wrg-dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.wrg-dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wrg-status {
+    margin-left: 6px;
+    color: #50575e;
+    font-size: 12px;
+}
+.wrg-status.is-loading { color: #2271b1; }
+.wrg-status.is-error { color: #d63638; }
+
+.wrg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 10px 0 16px;
+}
+
+.wrg-card {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-left: 4px solid #2271b1;
+    border-radius: 4px;
+    padding: 14px 16px;
+    min-width: 0;
+}
+.wrg-card.is-ok { border-left-color: #00a32a; }
+.wrg-card.is-warn { border-left-color: #dba617; background: #fcf9e8; }
+.wrg-card.is-danger { border-left-color: #d63638; background: #fcf0f1; }
+.wrg-card.is-muted { border-left-color: #8c8f94; }
+
+.wrg-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #50575e;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+}
+.wrg-card-value {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1d2327;
+}
+.wrg-card-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #646970;
+}
+
+.wrg-dashboard-meta p {
+    margin: 4px 0;
+}
+
+#simulate-users-form, #clear-simulated-users-form {
+    margin: 14px 0;
+    padding: 12px 0;
+}
+
+#simulate-users-form input[type="number"] {
+    margin: 0 10px 0 6px;
+    padding: 4px 8px;
+    width: 100px;
+}
+
+.button-primary.loading, .button-secondary.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.notice {
+    padding: 10px 12px;
+    margin: 10px 0;
+    border-left-width: 4px;
+}
