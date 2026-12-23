@@ -1,55 +1,77 @@
-﻿# Shared Hosting Spike Shield
+# Shared Hosting Spike Shield 🛡️
+**GPL-2.0-or-later** • **100% Open Source** • **WordPress Traffic & CPU Spike Protection**
 
-Protect WordPress sites on shared hosting from traffic spikes.
+Protect WordPress sites on shared hosting from traffic spikes, resource throttling, and 508/500 crashes.
 
-Shared Hosting Spike Shield limits concurrent visitors, shows a customizable **503 busy page**, and gives you a live traffic dashboard so your site stays stable during promos, launches, and sudden surges.
+Originally developed as a **closed-source project**, **Shared Hosting Spike Shield is now open source** under the [GPL-2.0-or-later](./LICENSE) license so WordPress site owners, agencies, and developers can inspect the code, verify its performance overhead, and use it freely.
 
-## Features
+Shared Hosting Spike Shield limits concurrent visitors, monitors server CPU load, displays a customizable **503 busy page**, and provides a live traffic dashboard so your site stays stable during promos, launches, and sudden surges.
 
-- **Live traffic dashboard** (auto-refresh): active visitors, requests, blocked hits, CPU load (when available), peak active
-- **Visitor limit protection:** max concurrent visitors + session timeout
-- **Counting modes:** logged-in users only, or all visitors (including guests, cookie-based)
-- **CPU load threshold:** 1-minute load average with recommended value (when supported by server)
-- **Custom 503 busy page:** title, message, retry seconds, optional logo, auto-refresh
-- **Protect Now mode:** force busy mode instantly during maintenance/spikes
-- **Bypass rules:** admins/roles, IP allowlist, user-agent allowlist
-- **Skip paths:** ignore login/cron/AJAX/webhooks/custom paths (wildcards supported)
-- **Troubleshooting log:** diagnostic report (copy/email) for debugging
-- **Stress test tool:** simulate visitors to verify limits
+---
 
-## Install
+## ✨ Features
 
-1. Download/clone this repository.
-2. Copy the plugin folder to `wp-content/plugins/shared-hosting-spike-shield/` (or zip and upload via WordPress Admin).
-3. Activate **Shared Hosting Spike Shield** in WordPress.
-4. Go to **Settings → Spike Shield** and configure limits.
+* **Live Traffic Dashboard (Auto-Refresh):** Monitor active visitors, total requests, blocked hits, server CPU load (when available), and peak concurrent activity in real time.
+* **Concurrent Visitor Limit Protection:** Set maximum concurrent visitor thresholds and custom session timeouts.
+* **Flexible Counting Modes:** Track logged-in users only, or count all visitors (including guests via lightweight cookie tracking).
+* **CPU Load Threshold:** Automatically throttle incoming traffic based on the server's 1-minute load average with built-in recommended thresholds (when supported by the host).
+* **Custom 503 Busy Page:** Configure the waiting room title, message, `Retry-After` seconds, optional brand logo, and automatic page refresh.
+* **Protect Now Mode:** Enable busy/waiting-room mode with one click during maintenance or unexpected surges.
+* **Granular Bypass Rules:** Whitelist administrators/specific user roles, trusted IP addresses, and custom User-Agents (e.g., uptime monitors or search crawlers).
+* **Skip Paths:** Exclude `wp-login.php`, `wp-cron.php`, `admin-ajax.php`, payment webhooks, or custom paths (wildcards supported).
+* **Built-In Stress Test Tool:** Simulate concurrent visitors directly from the dashboard to verify your 503 busy page and limits safely.
+* **Troubleshooting & Diagnostics:** Generate a one-click diagnostic report (copy or email) for fast debugging.
 
-## Quick test
+---
+
+## 🚀 Installation
+
+1. **Download or clone this repository:**
+   ```bash
+   git clone https://github.com
+   ```
+2. **Upload to WordPress:**
+   * Copy the plugin folder into `wp-content/plugins/shared-hosting-spike-shield/`, **or**
+   * Zip the repository folder and upload it via **WordPress Admin → Plugins → Add New → Upload Plugin**.
+3. **Activate:** Enable **Shared Hosting Spike Shield** in your WordPress Plugins list.
+4. **Configure:** Navigate to **Settings → Spike Shield** to set your visitor and CPU limits.
+
+---
+
+## 🧪 Quick Test
 
 1. Set **Count Mode** to **All visitors (including guests)**.
-2. Set **Max Concurrent Visitors** to a small number (e.g. 10).
-3. Use **Stress Test** to simulate visitors.
-4. Open the site in an incognito window — you should see the built-in 503 busy page.
-5. Clear simulated visitors when done.
+2. Set **Max Concurrent Visitors** to a low test value (e.g., `10`).
+3. Use the built-in **Stress Test** tool to simulate active visitors.
+4. Open your website in an Incognito/Private browser window—you should see your customizable **503 busy page**.
+5. Click **Clear simulated visitors** in the dashboard once testing is complete.
 
-## Notes
+---
 
-- CPU load limiting works where PHP can read load averages (typically Linux). If unavailable, CPU shows `N/A` and CPU-based blocking is skipped.
-- Guest tracking uses a cookie (`wrg_vid`) to identify visitor sessions.
-- This is PHP-level protection. Requests fully served by CDN/full-page cache may bypass PHP.
-- Not a DDoS/WAF replacement.
+## ⚠️ Important Technical Notes
 
-## Project structure
+* **Server Compatibility:** CPU load limiting requires PHP access to system load averages (standard on Linux shared hosting). On Windows or restricted environments, CPU displays `N/A` and CPU-based blocking is safely skipped.
+* **Session Cookie:** Guest visitor tracking sets a lightweight functional cookie (`wrg_vid`) to identify active sessions.
+* **Caching & CDN Behavior:** Because this plugin operates at the PHP/WordPress level, static requests served directly from a CDN or full-page disk cache (e.g., Cloudflare, LiteSpeed Cache) will bypass PHP and will not count toward PHP worker limits.
+* **Scope:** Designed for graceful queue management and resource protection on shared hosting—not a replacement for a network-level DDoS mitigation service or Web Application Firewall (WAF).
+
+---
+
+## 📁 Project Structure
 
 ```text
-shared-hosting-spike-shield.php   # Main plugin file
-js/settings.js                    # Admin dashboard/settings JS
-css/settings.css                  # Admin styles
-readme.txt                        # WordPress.org readme
-landing-page.html                 # Landing page
-wordpress-press-kit.md            # Press/marketing copy
+shared-hosting-spike-shield.php   # Main plugin bootstrap & request guard
+js/settings.js                    # Admin live dashboard & settings UI logic
+css/settings.css                  # Admin interface styling
+readme.txt                        # WordPress.org plugin directory readme
+landing-page.html                 # Standalone product landing page
+wordpress-press-kit.md            # Press & marketing copy
 ```
 
-## License
+---
 
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+## 🤝 Contributing & License
+
+Contributions, bug reports, and pull requests are welcome now that the project is open source.
+
+Licensed under the [GNU General Public License v2.0 or later (GPL-2.0-or-later)](./LICENSE).
